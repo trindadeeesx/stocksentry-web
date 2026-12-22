@@ -1,0 +1,44 @@
+---
+/** Where the live alerts land: a corner of the screen, read out politely. */
+---
+
+<div class="toasts" role="status" aria-live="polite" data-toasts></div>
+
+<style>
+	.toasts {
+		position: fixed;
+		left: 16px;
+		bottom: 16px;
+		z-index: 15;
+		display: grid;
+		gap: 8px;
+		width: min(380px, calc(100vw - 32px));
+		pointer-events: none;
+	}
+
+	.toasts :global(.toast) {
+		display: grid;
+		gap: 2px;
+		padding: 14px 16px 14px 20px;
+		border-left: 8px solid var(--color-signal);
+		border-radius: 6px;
+		background: var(--color-ink);
+		color: #fff;
+		box-shadow: 0 10px 28px rgb(0 0 0 / 30%);
+		animation: rise 0.35s ease-out;
+	}
+
+	.toasts :global(.toast strong) {
+		color: var(--color-signal);
+		font-family: var(--font-display);
+		font-size: 19px;
+		text-transform: uppercase;
+	}
+
+	@keyframes rise {
+		from {
+			opacity: 0;
+			transform: translateY(12px);
+		}
+	}
+</style>

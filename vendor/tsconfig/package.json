@@ -1,0 +1,15 @@
+{
+	"name": "@trindade/tsconfig",
+	"version": "1.0.0",
+	"private": true,
+	"description": "TypeScript strict settings shared by every site.",
+	"files": [
+		"astro.json"
+	],
+	"exports": {
+		"./astro.json": "./astro.json"
+	},
+	"devDependencies": {
+		"astro": "catalog:"
+	}
+}

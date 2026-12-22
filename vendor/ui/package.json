@@ -1,0 +1,30 @@
+{
+	"name": "@trindade/ui",
+	"version": "1.0.0",
+	"private": true,
+	"description": "Unstyled Astro building blocks shared by every site. Each site brings its own CSS.",
+	"type": "module",
+	"exports": {
+		"./BaseLayout.astro": "./src/BaseLayout.astro",
+		"./Head.astro": "./src/Head.astro",
+		"./WhatsAppLink.astro": "./src/WhatsAppLink.astro",
+		"./PrivacyPolicy.astro": "./src/PrivacyPolicy.astro",
+		"./whatsapp": "./src/lib/whatsapp.ts",
+		"./scripts/tabs": "./src/scripts/tabs.ts",
+		"./scripts/demo-form": "./src/scripts/demo-form.ts",
+		"./scripts/demo-link": "./src/scripts/demo-link.ts",
+		"./scripts/toast": "./src/scripts/toast.ts"
+	},
+	"scripts": {
+		"check": "astro check"
+	},
+	"devDependencies": {
+		"@astrojs/check": "catalog:",
+		"@trindade/tsconfig": "workspace:*",
+		"astro": "catalog:",
+		"typescript": "catalog:"
+	},
+	"peerDependencies": {
+		"astro": "catalog:"
+	}
+}

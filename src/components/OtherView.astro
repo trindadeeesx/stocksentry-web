@@ -1,0 +1,87 @@
+---
+/**
+ * "Outra empresa": the system serves many companies, and none of them sees another's stock. A
+ * second company signs in with its own account and tries to read and move the warehouse's rice.
+ */
+---
+
+<div class="other">
+	<div class="intro">
+		<h2>Cada empresa só enxerga o próprio estoque</h2>
+		<p>
+			A Mercearia Sambaqui também usa este sistema. Entre como ela e tente ver e mexer no arroz do
+			Armazém Itinga.
+		</p>
+		<button class="btn" type="button" data-other-run>
+			Entrar como a Mercearia e tentar
+		</button>
+	</div>
+	<ol class="checks" data-other-checks aria-live="polite"></ol>
+</div>
+
+<style>
+	.other {
+		display: grid;
+		gap: 24px;
+		max-width: 52rem;
+	}
+
+	.intro {
+		display: grid;
+		justify-items: start;
+		gap: 10px;
+	}
+
+	h2 {
+		font-family: var(--font-display);
+		font-size: 34px;
+		font-weight: 700;
+		line-height: 1.05;
+		text-transform: uppercase;
+	}
+
+	.intro p {
+		color: var(--color-muted);
+		font-size: 17px;
+	}
+
+	.checks {
+		display: grid;
+		gap: 8px;
+		list-style: none;
+	}
+
+	.checks:empty {
+		display: none;
+	}
+
+	.checks :global(li) {
+		display: grid;
+		grid-template-columns: 30px minmax(0, 1fr);
+		gap: 12px;
+		align-items: start;
+		padding: 14px 16px;
+		border-radius: 6px;
+		background: var(--color-sheet);
+	}
+
+	.checks :global(.mark) {
+		display: grid;
+		place-items: center;
+		width: 30px;
+		height: 30px;
+		border-radius: 50%;
+		background: var(--color-ok);
+		color: #fff;
+		font-weight: 700;
+	}
+
+	.checks :global(li[data-tone='error'] .mark) {
+		background: var(--color-fail);
+	}
+
+	.checks :global(li[data-tone='step'] .mark) {
+		background: var(--color-signal);
+		color: var(--color-ink);
+	}
+</style>

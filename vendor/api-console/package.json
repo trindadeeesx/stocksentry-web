@@ -1,0 +1,29 @@
+{
+	"name": "@trindade/api-console",
+	"version": "1.0.0",
+	"private": true,
+	"description": "The frame shared by the front-ends of the back-end projects: an API client that answers from a simulation of the Java project, written in TypeScript, and the HTTP log beside the app. Each app brings its tokens.",
+	"type": "module",
+	"exports": {
+		"./ConsoleHeader.astro": "./src/ConsoleHeader.astro",
+		"./ConsoleShell.astro": "./src/ConsoleShell.astro",
+		"./backstage": "./src/backstage.ts",
+		"./client": "./src/client.ts",
+		"./dom": "./src/dom.ts",
+		"./format": "./src/format.ts",
+		"./log": "./src/log.ts",
+		"./sim": "./src/sim.ts"
+	},
+	"scripts": {
+		"check": "astro check"
+	},
+	"devDependencies": {
+		"@astrojs/check": "catalog:",
+		"@trindade/tsconfig": "workspace:*",
+		"astro": "catalog:",
+		"typescript": "catalog:"
+	},
+	"peerDependencies": {
+		"astro": "catalog:"
+	}
+}

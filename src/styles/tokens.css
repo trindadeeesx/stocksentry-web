@@ -1,0 +1,23 @@
+/*
+ * Armazém Itinga: a wholesale grocery warehouse, and the front-end of stocksentry. The page is
+ * the warehouse floor: concrete grey, black ink and the safety yellow of shelf labels. Each
+ * product is a hanging shelf tag, the page's own element; a tag that falls under its minimum
+ * gets the black-and-yellow hazard band and a red line. Condensed type, like warehouse signs.
+ */
+:root {
+	--color-paper: #e8e7e2;
+	--color-sheet: #fff;
+	--color-ink: #1b1b18;
+	--color-muted: #55544c;
+	--color-line: #d2d0c8;
+	--color-signal: #f5c400;
+	--color-signal-soft: #fdf2c2;
+	--color-ok: #1f6b3b;
+	--color-ok-soft: #ddf0e3;
+	--color-fail: #b8231a;
+	--color-fail-soft: #fbe3e0;
+	--color-focus: #1d5fd1;
+	--font-main: var(--font-barlow), system-ui, sans-serif;
+	--font-display: var(--font-barlow-condensed), 'Arial Narrow', sans-serif;
+	--font-code: ui-monospace, 'Cascadia Mono', consolas, monospace;
+}

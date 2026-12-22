@@ -1,0 +1,154 @@
+---
+/** "Alertas": who gets the low-stock e-mails, and every alert that fired. */
+---
+
+<div class="alerts">
+	<div class="intro">
+		<h2>Alertas de estoque baixo</h2>
+		<p>
+			Quando um produto fica abaixo do mínimo, o sistema avisa na hora, por e-mail. Se ele continuar
+			baixo, espera 30 minutos antes de avisar de novo, pra ninguém receber o mesmo e-mail a cada
+			saída.
+		</p>
+	</div>
+	<div class="columns">
+		<section class="sheet" aria-labelledby="destinos-titulo">
+			<h3 id="destinos-titulo">Quem recebe</h3>
+			<ul class="list" data-configs></ul>
+			<form class="add" data-config-form novalidate>
+				<label for="alerta-email">Adicionar e-mail</label>
+				<div class="line">
+					<input
+						id="alerta-email"
+						name="destination"
+						type="email"
+						placeholder="Ex.: estoque@exemplo.com"
+						autocomplete="off"
+					/>
+					<button class="btn" type="submit">
+						Adicionar
+					</button>
+				</div>
+				<p class="answer" role="status" data-config-answer></p>
+			</form>
+		</section>
+		<section class="sheet" aria-labelledby="enviados-titulo">
+			<h3 id="enviados-titulo">Alertas enviados</h3>
+			<ol class="list history" data-history></ol>
+			<p class="empty" data-history-empty>
+				Nenhum alerta ainda. Dê saída num produto até ele passar da linha vermelha.
+			</p>
+		</section>
+	</div>
+</div>
+
+<style>
+	.alerts {
+		display: grid;
+		gap: 24px;
+	}
+
+	.intro {
+		display: grid;
+		gap: 6px;
+		max-width: 46rem;
+	}
+
+	h2 {
+		font-family: var(--font-display);
+		font-size: 34px;
+		font-weight: 700;
+		line-height: 1.05;
+		text-transform: uppercase;
+	}
+
+	.intro p,
+	.empty {
+		color: var(--color-muted);
+	}
+
+	.columns {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+		gap: 24px;
+		align-items: start;
+	}
+
+	.sheet {
+		display: grid;
+		gap: 14px;
+		padding: 22px;
+		border-radius: 6px;
+		background: var(--color-sheet);
+	}
+
+	h3 {
+		font-family: var(--font-display);
+		font-size: 24px;
+		font-weight: 700;
+		text-transform: uppercase;
+	}
+
+	.list {
+		display: grid;
+		list-style: none;
+	}
+
+	.list :global(li) {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 2px 12px;
+		padding: 10px 0;
+		border-top: 1px solid var(--color-line);
+	}
+
+	.list :global(small) {
+		color: var(--color-muted);
+	}
+
+	.history :global(li[data-new]) {
+		margin-inline: -10px;
+		padding-inline: 10px;
+		background: var(--color-signal-soft);
+	}
+
+	.history :global(.sent) {
+		color: var(--color-ok);
+		font-weight: 600;
+	}
+
+	.history :global(.failed) {
+		color: var(--color-fail);
+		font-weight: 600;
+	}
+
+	.add {
+		display: grid;
+		gap: 6px;
+	}
+
+	label {
+		font-weight: 600;
+	}
+
+	.line {
+		display: flex;
+		gap: 8px;
+	}
+
+	input {
+		flex: 1;
+		min-width: 0;
+		min-height: 46px;
+		padding: 0 12px;
+		border: 1.5px solid #9e9c93;
+		border-radius: 6px;
+	}
+
+	@media (width <= 860px) {
+		.columns {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

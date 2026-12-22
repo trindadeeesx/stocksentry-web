@@ -1,0 +1,4 @@
+{
+	"extends": "@trindade/tsconfig/astro.json",
+	"include": ["src"]
+}

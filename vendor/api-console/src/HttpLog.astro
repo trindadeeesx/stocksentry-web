@@ -1,0 +1,190 @@
+---
+/**
+ * The signature element: every request the page sends and what came back, newest first.
+ * Entries are built by scripts/log.ts from the <template> below.
+ */
+---
+
+<aside class="log" aria-labelledby="log-title">
+	<div class="head">
+		<h2 id="log-title">Requisições HTTP</h2>
+		<button class="clear" type="button" data-log-clear>
+			Limpar
+		</button>
+	</div>
+	<p class="intro">
+		O que esta página mandou pra API e o que voltou. Abra uma linha pra ver o corpo.
+	</p>
+	<p class="sr-only" data-log-announce aria-live="polite"></p>
+	<ol class="entries" data-log-list></ol>
+	<template data-log-entry>
+		<li class="entry">
+			<details>
+				<summary>
+					<span class="method" data-method></span>
+					<span class="path" data-path></span>
+					<span class="status" data-status></span>
+					<span class="ms" data-ms></span>
+				</summary>
+				<div class="bodies" data-bodies></div>
+			</details>
+		</li>
+	</template>
+</aside>
+<p class="latest" data-log-latest hidden aria-hidden="true"></p>
+
+<style>
+	.log {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		min-height: 0;
+		padding: 18px;
+		border-radius: 14px;
+		background: var(--color-log);
+		color: var(--color-log-text);
+	}
+
+	.head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+	}
+
+	h2 {
+		font-size: 17px;
+		letter-spacing: -0.01em;
+	}
+
+	.clear {
+		min-height: 32px;
+		padding: 0 12px;
+		border: 1px solid var(--color-log-line);
+		border-radius: 999px;
+		background: transparent;
+		color: var(--color-log-muted);
+		font-size: 13.5px;
+		cursor: pointer;
+	}
+
+	.clear:hover {
+		color: var(--color-log-text);
+	}
+
+	.intro {
+		color: var(--color-log-muted);
+		font-size: 14px;
+	}
+
+	.entries {
+		display: grid;
+		align-content: start;
+		gap: 2px;
+		min-height: 0;
+		overflow-y: auto;
+		list-style: none;
+		font-family: var(--font-code);
+		font-size: 13px;
+	}
+
+	summary {
+		display: grid;
+		grid-template-columns: 3.4em minmax(0, 1fr) auto;
+		gap: 2px 10px;
+		padding: 8px 10px;
+		border-radius: 6px;
+		cursor: pointer;
+		list-style: none;
+	}
+
+	summary::-webkit-details-marker {
+		display: none;
+	}
+
+	summary:hover,
+	details[open] summary {
+		background: var(--color-log-hover);
+	}
+
+	.method {
+		color: #8fd0ff;
+		font-weight: 600;
+	}
+
+	.path {
+		overflow-wrap: anywhere;
+	}
+
+	.status {
+		max-width: 16ch;
+		font-weight: 600;
+		text-align: right;
+		overflow-wrap: anywhere;
+	}
+
+	.status[data-class='2'] {
+		color: #6fe0b0;
+	}
+
+	.status[data-class='e'] {
+		color: #ffd479;
+	}
+
+	.status[data-class='5'],
+	.status[data-class='4'],
+	.status[data-class='0'] {
+		color: #ff9d92;
+	}
+
+	.ms {
+		grid-column: 2 / -1;
+		color: var(--color-log-muted);
+	}
+
+	/* Phones: the log sits below the app, so the last request also shows at the bottom. */
+	.latest {
+		display: none;
+	}
+
+	@media (width <= 980px) {
+		.latest:not([hidden]) {
+			position: fixed;
+			left: 12px;
+			right: 12px;
+			bottom: 12px;
+			z-index: 5;
+			display: block;
+			overflow: hidden;
+			padding: 10px 14px;
+			border-radius: 10px;
+			background: var(--color-log);
+			color: var(--color-log-text);
+			font-family: var(--font-code);
+			font-size: 12.5px;
+			text-decoration: none;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+			box-shadow: 0 8px 24px rgb(0 0 0 / 25%);
+		}
+	}
+
+	.bodies {
+		display: grid;
+		gap: 8px;
+		padding: 8px 10px 12px;
+	}
+
+	.bodies :global(p) {
+		color: var(--color-log-muted);
+	}
+
+	.bodies :global(pre) {
+		overflow-x: auto;
+		max-height: 260px;
+		padding: 10px;
+		border-radius: 6px;
+		background: var(--color-log-code);
+		white-space: pre;
+	}
+</style>

@@ -1,0 +1,218 @@
+---
+/**
+ * The warehouse's header: a one-line demo notice, the brand, who is signed in, whether the live
+ * alerts are connected, and the three parts of the system as tabs.
+ */
+interface Props {
+	tabs: { id: string; label: string }[];
+}
+
+const { tabs } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/[^/]+\/$/, '');
+---
+
+<a class="skip" href="#conteudo">
+	Pular para o estoque
+</a>
+<header class="header">
+	<div class="notice">
+		<p class="wrap">
+			<span>
+				Demonstração: o Armazém Itinga é fictício, nenhum e-mail sai e tudo é simulado no navegador.
+			</span>
+			<span class="links">
+				<a href={`${base}backend/stocksentry/`}>Sobre o projeto</a>
+				<a href="https://github.com/trindadeeesx/stocksentry">Código</a>
+			</span>
+		</p>
+	</div>
+	<div class="wrap top">
+		<h1 class="brand">
+			<svg viewBox="0 0 40 40" aria-hidden="true">
+				<rect width="40" height="40" rx="6" fill="var(--color-ink)"></rect>
+				<path d="M10 9h20v22H10z" fill="var(--color-signal)"></path>
+				<circle cx="15" cy="14" r="2.2" fill="var(--color-ink)"></circle>
+				<path d="M14 21h12M14 26h8" stroke="var(--color-ink)" stroke-width="2.6"></path>
+			</svg>
+			<span>
+				Armazém Itinga
+				<small>Controle de estoque</small>
+			</span>
+		</h1>
+		<div class="session">
+			<p data-who>Abrindo o armazém...</p>
+			<p class="live" data-live data-state="off">
+				<span class="dot" aria-hidden="true"></span>
+				<span data-live-text>Alertas ao vivo: conectando</span>
+			</p>
+		</div>
+	</div>
+	<nav class="wrap" aria-label="Partes do sistema">
+		<div class="views" role="tablist" aria-label="Partes do sistema">
+			{tabs.map((tab, index) => (
+				<button
+					type="button"
+					role="tab"
+					id={`tab-${tab.id}`}
+					aria-controls={`painel-${tab.id}`}
+					aria-selected={index === 0 ? 'true' : 'false'}
+					tabindex={index === 0 ? 0 : -1}
+					data-tab={tab.id}
+				>
+					{tab.label}
+				</button>
+			))}
+		</div>
+	</nav>
+</header>
+
+<style>
+	.skip {
+		position: absolute;
+		left: 12px;
+		top: -60px;
+		z-index: 20;
+		padding: 10px 14px;
+		border-radius: 6px;
+		background: var(--color-signal);
+		color: var(--color-ink);
+	}
+
+	.skip:focus {
+		top: 12px;
+	}
+
+	.header {
+		background: var(--color-sheet);
+		border-bottom: 1px solid var(--color-line);
+	}
+
+	.notice {
+		background: var(--color-ink);
+		color: #ecebe4;
+		font-size: 14px;
+	}
+
+	.notice p {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 4px 24px;
+		padding-block: 7px;
+	}
+
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 16px;
+	}
+
+	.links a {
+		color: #fff;
+		text-underline-offset: 3px;
+	}
+
+	.top {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px 24px;
+		padding-block: 16px 8px;
+	}
+
+	.brand {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		font-family: var(--font-display);
+		font-size: 30px;
+		font-weight: 700;
+		line-height: 1;
+		text-transform: uppercase;
+		letter-spacing: 0.01em;
+	}
+
+	.brand svg {
+		flex: none;
+		width: 40px;
+		height: 40px;
+	}
+
+	.brand small {
+		display: block;
+		margin-top: 3px;
+		color: var(--color-muted);
+		font-family: var(--font-main);
+		font-size: 14px;
+		font-weight: 500;
+		letter-spacing: 0;
+		text-transform: none;
+	}
+
+	.session {
+		display: grid;
+		justify-items: end;
+		gap: 2px;
+		font-size: 15px;
+	}
+
+	.live {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		color: var(--color-muted);
+		font-size: 14px;
+	}
+
+	.dot {
+		width: 10px;
+		height: 10px;
+		border-radius: 50%;
+		background: #a19f95;
+	}
+
+	.live[data-state='on'] .dot {
+		background: var(--color-ok);
+	}
+
+	.live[data-state='event'] .dot {
+		background: var(--color-fail);
+		box-shadow: 0 0 0 4px var(--color-fail-soft);
+	}
+
+	.views {
+		display: flex;
+		gap: 4px;
+		overflow-x: auto;
+	}
+
+	[role='tab'] {
+		flex: none;
+		min-height: 46px;
+		padding: 0 16px;
+		border: 0;
+		border-bottom: 4px solid transparent;
+		background: transparent;
+		font-family: var(--font-display);
+		font-size: 19px;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.02em;
+		cursor: pointer;
+	}
+
+	[role='tab']:hover {
+		background: var(--color-signal-soft);
+	}
+
+	[role='tab'][aria-selected='true'] {
+		border-bottom-color: var(--color-signal);
+	}
+
+	@media (width <= 640px) {
+		.session {
+			justify-items: start;
+		}
+	}
+</style>

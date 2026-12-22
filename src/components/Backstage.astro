@@ -1,0 +1,180 @@
+---
+/**
+ * The requests behind the page, out of the way: a small button at the corner with how many calls
+ * the page made, and a side sheet with all of them, newest first, each one open to the full
+ * exchange. It is the only place where paths, status codes and JSON appear.
+ */
+---
+
+<button class="open" type="button" data-backstage-open aria-haspopup="dialog">
+	Ver por dentro
+	<span class="count" data-backstage-count>
+		0
+	</span>
+	<span class="sr-only">requisições à API</span>
+</button>
+<dialog class="sheet" data-backstage aria-labelledby="bastidores-titulo">
+	<div class="head">
+		<h2 id="bastidores-titulo">Por dentro do armazém</h2>
+		<button class="btn btn-quiet" type="button" data-backstage-close>
+			Fechar
+		</button>
+	</div>
+	<p class="intro">
+		Cada clique da página vira uma requisição pra stocksentry, aqui simulada em TypeScript com as
+		mesmas regras do projeto em Java. Os alertas chegam por um stream de eventos aberto. Abra uma
+		requisição pra ver o pedido e a resposta inteiros.
+	</p>
+	<ol class="entries" data-backstage-list></ol>
+</dialog>
+
+<style>
+	.open {
+		position: fixed;
+		right: 16px;
+		bottom: 16px;
+		z-index: 10;
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 40px;
+		padding: 0 8px 0 16px;
+		border: 0;
+		border-radius: 6px;
+		background: var(--color-ink);
+		color: #fff;
+		font-size: 14px;
+		font-weight: 600;
+		box-shadow: 0 8px 22px rgb(27 27 24 / 30%);
+		cursor: pointer;
+	}
+
+	.count {
+		min-width: 3.2ch;
+		padding: 2px 7px;
+		border-radius: 999px;
+		background: rgb(255 255 255 / 16%);
+		font-variant-numeric: tabular-nums;
+		text-align: center;
+	}
+
+	.sheet {
+		position: fixed;
+		inset: 0 0 0 auto;
+		width: min(520px, 100vw);
+		max-width: none;
+		height: 100dvh;
+		max-height: none;
+		margin: 0;
+		padding: 22px;
+		border: 0;
+		background: var(--color-sheet);
+		color: var(--color-ink);
+	}
+
+	.sheet[open] {
+		display: grid;
+		grid-template-rows: auto auto minmax(0, 1fr);
+		gap: 12px;
+	}
+
+	.sheet::backdrop {
+		background: rgb(27 27 24 / 45%);
+	}
+
+	.head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+	}
+
+	h2 {
+		font-family: var(--font-display);
+		font-size: 28px;
+		font-weight: 600;
+	}
+
+	.intro {
+		color: var(--color-muted);
+		font-size: 15px;
+	}
+
+	.entries {
+		display: grid;
+		align-content: start;
+		gap: 6px;
+		overflow-y: auto;
+		list-style: none;
+	}
+
+	.entries :global(details) {
+		border: 1px solid var(--color-line);
+		border-radius: 10px;
+	}
+
+	.entries :global(summary) {
+		display: grid;
+		grid-template-columns: 4em minmax(0, 1fr) auto;
+		gap: 2px 10px;
+		padding: 9px 12px;
+		font-family: var(--font-code);
+		font-size: 13px;
+		cursor: pointer;
+		list-style: none;
+	}
+
+	.entries :global(summary::-webkit-details-marker) {
+		display: none;
+	}
+
+	.entries :global(.method) {
+		color: var(--color-ink);
+		font-weight: 500;
+	}
+
+	.entries :global(.path) {
+		overflow-wrap: anywhere;
+	}
+
+	.entries :global(.status) {
+		max-width: 16ch;
+		color: var(--color-ok);
+		text-align: right;
+	}
+
+	.entries :global(.status[data-class='4']),
+	.entries :global(.status[data-class='5']),
+	.entries :global(.status[data-class='0']) {
+		color: var(--color-fail);
+	}
+
+	.entries :global(.ms) {
+		grid-column: 2;
+		color: var(--color-muted);
+		font-size: 12px;
+	}
+
+	.entries :global(.full) {
+		display: grid;
+		gap: 6px;
+		padding: 4px 12px 12px;
+		font-size: 13.5px;
+	}
+
+	.entries :global(.full p) {
+		font-weight: 600;
+	}
+
+	.entries :global(.full pre) {
+		max-height: 240px;
+		overflow: auto;
+		padding: 8px 10px;
+		border-radius: 4px;
+		background: var(--color-paper);
+		font-family: var(--font-code);
+		font-size: 12.5px;
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+	}
+</style>

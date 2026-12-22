@@ -1,0 +1,23 @@
+---
+const base = import.meta.env.BASE_URL.replace(/[^/]+\/$/, '');
+---
+
+<footer class="site-footer">
+	<div class="wrap">
+		<p>
+			Projeto demonstrativo: o Armazém Itinga, a Mercearia Sambaqui e as pessoas são fictícios,
+			nenhum e-mail é enviado e nada sai desta aba. Front-end da{' '}
+			<a href="https://github.com/trindadeeesx/stocksentry">stocksentry</a>. Site por{' '}
+			<a href={base}>Trindade</a>.
+		</p>
+	</div>
+</footer>
+
+<style>
+	.site-footer {
+		padding-block: 28px 96px;
+		border-top: 1px solid var(--color-line);
+		color: var(--color-muted);
+		font-size: 14.5px;
+	}
+</style>

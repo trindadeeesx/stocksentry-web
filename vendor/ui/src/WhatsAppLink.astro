@@ -1,0 +1,31 @@
+---
+/**
+ * Link that opens a WhatsApp chat. Without a phone number (demo sites) it stays on the page and
+ * shows a toast explaining that a real site would open the business's WhatsApp. Styling comes
+ * from the class the site passes in.
+ */
+import type { HTMLAttributes } from 'astro/types';
+import { whatsappUrl } from './lib/whatsapp';
+
+interface Props extends Omit<HTMLAttributes<'a'>, 'href'> {
+	phone?: string | undefined;
+	message?: string | undefined;
+}
+
+const { phone, message, ...attrs } = Astro.props;
+const external = Boolean(phone);
+const demo =
+	'Projeto demonstrativo: num site de verdade, esse botão abriria o WhatsApp do negócio.';
+---
+
+<a
+	href={whatsappUrl(phone, message)}
+	{...(external ? { target: '_blank', rel: 'noopener' } : { 'data-demo-link': demo })}
+	{...attrs}
+>
+	<slot />
+</a>
+
+<script>
+	import './scripts/demo-link';
+</script>

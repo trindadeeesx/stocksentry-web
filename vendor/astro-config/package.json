@@ -1,0 +1,21 @@
+{
+	"name": "@trindade/astro-config",
+	"version": "1.0.0",
+	"private": true,
+	"description": "Astro defaults for every site: GitHub Pages origin, base path and static output.",
+	"type": "module",
+	"exports": {
+		".": "./index.ts"
+	},
+	"scripts": {
+		"check": "tsc -p ."
+	},
+	"devDependencies": {
+		"@trindade/tsconfig": "workspace:*",
+		"astro": "catalog:",
+		"typescript": "catalog:"
+	},
+	"peerDependencies": {
+		"astro": "catalog:"
+	}
+}

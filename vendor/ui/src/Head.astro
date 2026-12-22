@@ -1,0 +1,66 @@
+---
+/**
+ * Everything that goes inside <head>: meta tags, Open Graph and fonts.
+ * Unstyled on purpose; each site passes its own Google Fonts URL.
+ */
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+	title: string;
+	description: string;
+	themeColor?: string;
+	/** Shorter title and description for link previews. Default to the ones above. */
+	ogTitle?: string;
+	ogDescription?: string;
+	/** An imported image, or a path inside the app's public/ folder ("images/og.jpg"). */
+	ogImage?: ImageMetadata | string;
+	/** Tab icon: an imported image, or a path inside public/. Defaults to public/favicon.svg. */
+	icon?: ImageMetadata | string;
+	/** Full Google Fonts stylesheet URL. */
+	fontsUrl?: string;
+	/** Page language. Defaults to Brazilian Portuguese. */
+	lang?: 'pt-BR' | 'en';
+}
+
+const {
+	title,
+	description,
+	themeColor,
+	ogTitle = title,
+	ogDescription = description,
+	ogImage,
+	icon = 'favicon.svg',
+	fontsUrl,
+	lang = 'pt-BR',
+} = Astro.props;
+
+const site = Astro.site ?? Astro.url;
+const canonical = new URL(Astro.url.pathname, site);
+const ogImagePath =
+	typeof ogImage === 'string' ? `${import.meta.env.BASE_URL}${ogImage}` : ogImage?.src;
+const iconPath = typeof icon === 'string' ? `${import.meta.env.BASE_URL}${icon}` : icon.src;
+const iconType = iconPath.endsWith('.svg') ? 'image/svg+xml' : undefined;
+const ogImageUrl = ogImagePath ? new URL(ogImagePath, site) : undefined;
+---
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<link rel="icon" href={iconPath} type={iconType} />
+{themeColor && <meta name="theme-color" content={themeColor} />}
+<meta property="og:type" content="website" />
+<meta property="og:locale" content={lang === 'en' ? 'en_US' : 'pt_BR'} />
+<meta property="og:title" content={ogTitle} />
+<meta property="og:description" content={ogDescription} />
+<meta property="og:url" content={canonical} />
+{ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
+{fontsUrl && (
+	<>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link rel="stylesheet" href={fontsUrl} />
+	</>
+)}
+<slot />

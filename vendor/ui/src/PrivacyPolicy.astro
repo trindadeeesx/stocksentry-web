@@ -1,0 +1,140 @@
+---
+/**
+ * Privacy policy text (LGPD), as plain semantic HTML: an <h1> and one <section> per topic.
+ * The site wraps it in its own page and styles. Demo sites get a notice that the business is
+ * fictional and that no form sends data.
+ */
+interface Contact {
+	label: string;
+	value: string;
+	href: string;
+}
+
+interface Props {
+	siteName: string;
+	/** "demo": fictional business, policy shown as an example. "client": real business. */
+	kind: 'demo' | 'client';
+	/** Who is responsible for the data (name, and CNPJ when there is one). */
+	controller: string;
+	/** Ways to reach the controller about personal data. */
+	contacts: Contact[];
+	/** What personal data reaches the business, and when. */
+	collected: string[];
+	/** Why the data is used. */
+	purposes: string[];
+	/** The site has a form (they send nothing in demo sites). */
+	hasForm?: boolean;
+	/** Date of the last change, written out ("20 de dezembro de 2026"). */
+	updated: string;
+}
+
+const {
+	siteName,
+	kind,
+	controller,
+	contacts,
+	collected,
+	purposes,
+	hasForm = false,
+	updated,
+} = Astro.props;
+const demo = kind === 'demo';
+---
+
+<h1>Política de privacidade</h1>
+<p class="privacy-updated">Última atualização: {updated}</p>
+
+{demo && (
+	<p class="privacy-demo" role="note">
+		{siteName} é um negócio fictício, criado como projeto demonstrativo. Este texto é um exemplo de
+		política de privacidade. Nenhum formulário deste site envia ou guarda dados.
+	</p>
+)}
+
+<section>
+	<h2>Quem cuida dos seus dados</h2>
+	<p>
+		O responsável pelos dados pessoais tratados por meio deste site é {controller}, nos termos da
+		Lei Geral de Proteção de Dados (Lei 13.709/2018).
+	</p>
+</section>
+
+<section>
+	<h2>Que dados chegam até nós</h2>
+	<ul>
+		{collected.map((item) => (
+			<li>{item}</li>
+		))}
+	</ul>
+	{hasForm && demo && (
+		<p>
+			Os formulários do site são demonstrativos: o que você digita não sai do seu navegador e é
+			apagado quando você envia.
+		</p>
+	)}
+	<p>Não pedimos dados sensíveis, como saúde, religião ou biometria, nem dados de crianças.</p>
+</section>
+
+<section>
+	<h2>Para que usamos</h2>
+	<ul>
+		{purposes.map((item) => (
+			<li>{item}</li>
+		))}
+	</ul>
+	<p>Não vendemos nem alugamos seus dados, e não usamos seus dados para publicidade.</p>
+</section>
+
+<section>
+	<h2>Cookies e rastreamento</h2>
+	<p>
+		Este site não usa cookies, pixels de anúncio nem ferramentas de análise de visitas. As fontes e
+		as imagens são servidas pelo próprio site.
+	</p>
+</section>
+
+<section>
+	<h2>Hospedagem e serviços de terceiros</h2>
+	<p>
+		O site é hospedado no GitHub Pages, que pode registrar dados técnicos de acesso, como o endereço
+		IP, para fins de segurança, conforme a{' '}
+		<a href="https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement">
+			declaração de privacidade do GitHub
+		</a>
+		. Links para WhatsApp, Instagram, Google Maps e outros serviços levam a sites com políticas
+		próprias.
+	</p>
+</section>
+
+<section>
+	<h2>Por quanto tempo guardamos</h2>
+	<p>
+		Guardamos os dados só pelo tempo necessário para atender seu pedido ou cumprir obrigações
+		legais. Depois disso, eles são apagados.
+	</p>
+</section>
+
+<section>
+	<h2>Seus direitos</h2>
+	<p>
+		Pela LGPD, você pode pedir a qualquer momento a confirmação de que tratamos seus dados, o acesso
+		a eles, a correção, a exclusão, a portabilidade e informações sobre com quem foram
+		compartilhados, além de revogar um consentimento dado. Para isso, fale com a gente:
+	</p>
+	<ul>
+		{contacts.map((contact) => (
+			<li>
+				{contact.label}: <a href={contact.href}>{contact.value}</a>
+			</li>
+		))}
+	</ul>
+	<p>
+		Se achar que seu pedido não foi atendido, você também pode procurar a Autoridade Nacional de
+		Proteção de Dados (<a href="https://www.gov.br/anpd/">ANPD</a>).
+	</p>
+</section>
+
+<section>
+	<h2>Mudanças nesta política</h2>
+	<p>Esta política pode mudar quando o site mudar. A data no topo mostra a versão mais recente.</p>
+</section>

@@ -1,0 +1,59 @@
+---
+import BaseLayout from '@trindade/ui/BaseLayout.astro';
+import { Font } from 'astro:assets';
+import AlertsView from '../components/AlertsView.astro';
+import Backstage from '../components/Backstage.astro';
+import OtherView from '../components/OtherView.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import StockView from '../components/StockView.astro';
+import Toasts from '../components/Toasts.astro';
+import WarehouseHeader from '../components/WarehouseHeader.astro';
+import '../styles/global.css';
+
+const tabs = [
+	{ id: 'estoque', label: 'Estoque' },
+	{ id: 'alertas', label: 'Alertas' },
+	{ id: 'outra', label: 'Outra empresa' },
+];
+const views = { estoque: StockView, alertas: AlertsView, outra: OtherView };
+---
+
+<BaseLayout
+	title="Armazém Itinga · front-end da stocksentry, do Trindade"
+	description="Dê entrada e saída no estoque de um armazém fictício e veja por dentro a stocksentry, a API de estoque em Java e Spring Boot que avisa na hora quando um produto fica abaixo do mínimo e não deixa uma empresa ver o estoque da outra. Tudo simulado no navegador."
+	themeColor="#1b1b18"
+	icon="favicon.svg"
+	ogImage="og.png"
+>
+	<Font slot="head" cssVariable="--font-barlow-condensed" />
+	<Font slot="head" cssVariable="--font-barlow" />
+	<WarehouseHeader tabs={tabs} />
+	<main id="conteudo" class="wrap main">
+		{tabs.map((tab, index) => {
+			const View = views[tab.id as keyof typeof views];
+			return (
+				<section
+					role="tabpanel"
+					id={`painel-${tab.id}`}
+					aria-labelledby={`tab-${tab.id}`}
+					hidden={index !== 0}
+				>
+					<View />
+				</section>
+			);
+		})}
+	</main>
+	<SiteFooter />
+	<Toasts />
+	<Backstage />
+</BaseLayout>
+
+<script>
+	import '../scripts/estoque';
+</script>
+
+<style>
+	.main {
+		padding-block: 32px 72px;
+	}
+</style>
