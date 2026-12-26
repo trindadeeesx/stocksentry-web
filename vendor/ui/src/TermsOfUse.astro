@@ -1,0 +1,57 @@
+---
+/**
+ * Terms of use of a demo site, as plain semantic HTML like PrivacyPolicy, so the same page styles
+ * apply. Short on purpose: what the site is, the line that fits its niche and what may be copied.
+ */
+interface Props {
+	siteName: string;
+	/** What matters for this kind of business. */
+	niche: string[];
+	/** Date of the last change, written out. */
+	updated: string;
+	/** The photos come from Unsplash. */
+	unsplash?: boolean;
+}
+
+const { siteName, niche, updated, unsplash = true } = Astro.props;
+---
+
+<h1>Termos de uso</h1>
+<p class="privacy-updated">Última atualização: {updated}</p>
+
+<p class="privacy-demo" role="note">
+	{siteName} é um negócio fictício, criado como projeto de portfólio. Nada aqui é oferta real, e os
+	formulários não enviam nada.
+</p>
+
+<section>
+	<h2>Neste site</h2>
+	<ul>
+		{niche.map((item) => (
+			<li>{item}</li>
+		))}
+	</ul>
+</section>
+
+<section>
+	<h2>O que pode ser usado</h2>
+	<p>
+		O design e os textos são de Vinícius Trindade. Pode ver e compartilhar, mas não copiar o site e
+		apresentar como seu.
+		{unsplash && (
+			<>
+				{' '}
+				As fotos vêm do <a href="https://unsplash.com/license">Unsplash</a> e seguem a licença de
+				lá.
+			</>
+		)}
+	</p>
+</section>
+
+<section>
+	<h2>Contato e lei</h2>
+	<p>
+		Dúvidas: <a href="https://trindadeeesx.github.io/#contato">trindadeeesx.github.io</a>. Valem as
+		leis do Brasil.
+	</p>
+</section>

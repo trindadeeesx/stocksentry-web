@@ -1,0 +1,155 @@
+---
+/**
+ * Cookie notice with Accept and Refuse in equal weight. Goes inside each site's footer; any
+ * element with data-consent-open reopens it (use class "consent-link" for a plain-link button).
+ * Colors and font come from the --consent-* custom properties, so each site keeps its own style.
+ */
+interface Props {
+	/** Privacy policy of the site. Defaults to <base>privacidade/. */
+	privacyHref?: string;
+	lang?: 'pt' | 'en';
+}
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const { privacyHref = `${base}privacidade/`, lang = 'pt' } = Astro.props;
+
+const t = {
+	pt: {
+		label: 'Aviso de cookies',
+		text: 'Usamos cookies para lembrar suas preferências e melhorar sua navegação. Os não essenciais só funcionam se você aceitar. Saiba mais na',
+		policy: 'Política de Privacidade',
+		refuse: 'Recusar',
+		accept: 'Aceitar',
+	},
+	en: {
+		label: 'Cookie notice',
+		text: 'We use cookies to remember your preferences and improve your browsing. Non-essential ones only run if you accept. Read more in the',
+		policy: 'Privacy Policy',
+		refuse: 'Refuse',
+		accept: 'Accept',
+	},
+}[lang];
+---
+
+<section class="consent" aria-label={t.label} data-consent hidden>
+	<p>
+		{t.text} <a href={privacyHref}>{t.policy}</a>.
+	</p>
+	<div class="consent-actions">
+		<button type="button" data-consent-choice="refused">
+			{t.refuse}
+		</button>
+		<button type="button" data-consent-choice="accepted">
+			{t.accept}
+		</button>
+	</div>
+</section>
+
+<script>
+	import { getChoice, setChoice, type Choice } from './scripts/consent';
+
+	const notice = document.querySelector<HTMLElement>('[data-consent]');
+
+	if (notice) {
+		notice.hidden = getChoice() !== null;
+
+		notice.querySelectorAll<HTMLButtonElement>('[data-consent-choice]').forEach((button) => {
+			button.addEventListener('click', () => {
+				setChoice(button.dataset.consentChoice as Choice);
+				notice.hidden = true;
+			});
+		});
+
+		document.querySelectorAll('[data-consent-open]').forEach((opener) => {
+			opener.addEventListener('click', () => {
+				notice.hidden = false;
+				notice.querySelector('button')?.focus();
+			});
+		});
+	}
+</script>
+
+<style>
+	.consent {
+		position: fixed;
+		z-index: 1000;
+		right: 12px;
+		bottom: 12px;
+		left: 12px;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px 24px;
+		max-width: 760px;
+		margin: 0 auto;
+		padding: 16px 18px;
+		background: var(--consent-bg, #fff);
+		color: var(--consent-text, #1a1a1a);
+		border: var(--consent-border, 1px solid #1a1a1a);
+		border-radius: var(--consent-radius, 6px);
+		box-shadow: var(--consent-shadow, 0 8px 28px rgb(0 0 0 / 22%));
+		font-family: var(--consent-font, inherit);
+		font-size: 14.5px;
+		font-weight: 400;
+		line-height: 1.45;
+		letter-spacing: normal;
+		text-align: left;
+		text-transform: none;
+	}
+
+	.consent[hidden] {
+		display: none;
+	}
+
+	p {
+		flex: 1 1 320px;
+		margin: 0;
+	}
+
+	a {
+		color: inherit;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	.consent-actions {
+		display: flex;
+		flex: 1 1 200px;
+		gap: 10px;
+	}
+
+	button {
+		flex: 1;
+		min-height: 42px;
+		padding: 8px 18px;
+		background: var(--consent-button-bg, #1a1a1a);
+		color: var(--consent-button-text, #fff);
+		border: var(--consent-button-border, 0);
+		border-radius: var(--consent-button-radius, 4px);
+		font: inherit;
+		font-weight: 700;
+		cursor: pointer;
+	}
+
+	button:hover {
+		filter: brightness(1.12);
+	}
+
+	a:focus-visible,
+	button:focus-visible {
+		outline: 3px solid var(--consent-focus, currentColor);
+		outline-offset: 2px;
+	}
+
+	:global(.consent-link) {
+		padding: 0;
+		background: none;
+		border: 0;
+		color: inherit;
+		font: inherit;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+		cursor: pointer;
+	}
+</style>

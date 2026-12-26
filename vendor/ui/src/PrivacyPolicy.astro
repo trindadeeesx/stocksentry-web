@@ -22,22 +22,11 @@ interface Props {
 	collected: string[];
 	/** Why the data is used. */
 	purposes: string[];
-	/** The site has a form (they send nothing in demo sites). */
-	hasForm?: boolean;
 	/** Date of the last change, written out ("20 de dezembro de 2026"). */
 	updated: string;
 }
 
-const {
-	siteName,
-	kind,
-	controller,
-	contacts,
-	collected,
-	purposes,
-	hasForm = false,
-	updated,
-} = Astro.props;
+const { siteName, kind, controller, contacts, collected, purposes, updated } = Astro.props;
 const demo = kind === 'demo';
 ---
 
@@ -53,74 +42,41 @@ const demo = kind === 'demo';
 
 <section>
 	<h2>Quem cuida dos seus dados</h2>
-	<p>
-		O responsável pelos dados pessoais tratados por meio deste site é {controller}, nos termos da
-		Lei Geral de Proteção de Dados (Lei 13.709/2018).
-	</p>
+	<p>{controller}, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018).</p>
 </section>
 
 <section>
-	<h2>Que dados chegam até nós</h2>
+	<h2>Que dados e para quê</h2>
 	<ul>
 		{collected.map((item) => (
 			<li>{item}</li>
 		))}
-	</ul>
-	{hasForm && demo && (
-		<p>
-			Os formulários do site são demonstrativos: o que você digita não sai do seu navegador e é
-			apagado quando você envia.
-		</p>
-	)}
-	<p>Não pedimos dados sensíveis, como saúde, religião ou biometria, nem dados de crianças.</p>
-</section>
-
-<section>
-	<h2>Para que usamos</h2>
-	<ul>
 		{purposes.map((item) => (
 			<li>{item}</li>
 		))}
 	</ul>
-	<p>Não vendemos nem alugamos seus dados, e não usamos seus dados para publicidade.</p>
+	<p>Não vendemos seus dados nem usamos para publicidade.</p>
 </section>
 
 <section>
-	<h2>Cookies e rastreamento</h2>
+	<h2>Cookies</h2>
 	<p>
-		Este site não usa cookies, pixels de anúncio nem ferramentas de análise de visitas. As fontes e
-		as imagens são servidas pelo próprio site.
+		O site guarda no seu navegador só o que precisa para funcionar, como a sua escolha no aviso de
+		cookies. Cookies não essenciais só funcionam se você clicar em Aceitar. Para mudar a escolha,
+		use "Preferências de cookies" no rodapé.
 	</p>
-</section>
-
-<section>
-	<h2>Hospedagem e serviços de terceiros</h2>
 	<p>
-		O site é hospedado no GitHub Pages, que pode registrar dados técnicos de acesso, como o endereço
-		IP, para fins de segurança, conforme a{' '}
+		O site é hospedado no GitHub Pages, que pode registrar o endereço IP por segurança (
 		<a href="https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement">
-			declaração de privacidade do GitHub
+			privacidade do GitHub
 		</a>
-		. Links para WhatsApp, Instagram, Google Maps e outros serviços levam a sites com políticas
-		próprias.
-	</p>
-</section>
-
-<section>
-	<h2>Por quanto tempo guardamos</h2>
-	<p>
-		Guardamos os dados só pelo tempo necessário para atender seu pedido ou cumprir obrigações
-		legais. Depois disso, eles são apagados.
+		).
 	</p>
 </section>
 
 <section>
 	<h2>Seus direitos</h2>
-	<p>
-		Pela LGPD, você pode pedir a qualquer momento a confirmação de que tratamos seus dados, o acesso
-		a eles, a correção, a exclusão, a portabilidade e informações sobre com quem foram
-		compartilhados, além de revogar um consentimento dado. Para isso, fale com a gente:
-	</p>
+	<p>Você pode pedir para ver, corrigir ou apagar seus dados:</p>
 	<ul>
 		{contacts.map((contact) => (
 			<li>
@@ -129,12 +85,6 @@ const demo = kind === 'demo';
 		))}
 	</ul>
 	<p>
-		Se achar que seu pedido não foi atendido, você também pode procurar a Autoridade Nacional de
-		Proteção de Dados (<a href="https://www.gov.br/anpd/">ANPD</a>).
+		Se o pedido não for atendido, procure a <a href="https://www.gov.br/anpd/">ANPD</a>.
 	</p>
-</section>
-
-<section>
-	<h2>Mudanças nesta política</h2>
-	<p>Esta política pode mudar quando o site mudar. A data no topo mostra a versão mais recente.</p>
 </section>

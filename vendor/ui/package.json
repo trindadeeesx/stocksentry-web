@@ -13,7 +13,10 @@
 		"./scripts/tabs": "./src/scripts/tabs.ts",
 		"./scripts/demo-form": "./src/scripts/demo-form.ts",
 		"./scripts/demo-link": "./src/scripts/demo-link.ts",
-		"./scripts/toast": "./src/scripts/toast.ts"
+		"./scripts/toast": "./src/scripts/toast.ts",
+		"./CookieNotice.astro": "./src/CookieNotice.astro",
+		"./TermsOfUse.astro": "./src/TermsOfUse.astro",
+		"./scripts/consent": "./src/scripts/consent.ts"
 	},
 	"scripts": {
 		"check": "astro check"

@@ -1,0 +1,64 @@
+---
+import BaseLayout from '@trindade/ui/BaseLayout.astro';
+import TermsOfUse from '@trindade/ui/TermsOfUse.astro';
+import { Font } from 'astro:assets';
+import SiteFooter from '../components/SiteFooter.astro';
+import '../styles/global.css';
+
+const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+
+<BaseLayout
+	title="Termos de uso · Armazém Itinga"
+	description="Termos de uso do site de demonstração Armazém Itinga."
+	themeColor="#1b1b18"
+	ogImage="og.png"
+>
+	<Font slot="head" cssVariable="--font-barlow-condensed" />
+	<Font slot="head" cssVariable="--font-barlow" />
+	<main id="conteudo">
+		<p>
+			<a href={home}>← Voltar para Armazém Itinga</a>
+		</p>
+		<TermsOfUse
+			siteName="Armazém Itinga"
+			niche={['Produtos, quantidades e alertas são simulados, e nenhum e-mail é enviado.']}
+			updated="26 de dezembro de 2026"
+			unsplash={false}
+		/>
+	</main>
+	<SiteFooter />
+</BaseLayout>
+
+<style>
+	main {
+		max-width: 46rem;
+		margin: 0 auto;
+		padding: 32px 18px 72px;
+	}
+
+	main :global(h1) {
+		font-size: clamp(30px, 4.4vw, 46px);
+		line-height: 1.1;
+	}
+
+	main :global(h2) {
+		font-size: 22px;
+		margin-top: 36px;
+	}
+
+	main :global(p),
+	main :global(ul) {
+		margin-top: 14px;
+	}
+
+	main :global(ul) {
+		list-style: disc;
+		padding-left: 1.3em;
+	}
+
+	main :global(a) {
+		color: var(--color-ink);
+		overflow-wrap: anywhere;
+	}
+</style>
